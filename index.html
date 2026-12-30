@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>BIHAR BOARD 2027 - Royal VIP Edition</title>
+<title>BIHAR BOARD 2027</title>
 <link rel="stylesheet" href="design.css">
 </head>
 <body>
@@ -11,7 +11,7 @@
   <div class="htop">
     <div style="display:flex;gap:6px">
       <button class="abtn own" onclick="openMasterRoom('master')">👑 Control Room</button>
-      <button class="abtn own" style="background:#15803d;color:#fff" onclick="openMasterRoom('admin')">🛠️ VIP Admin</button>
+      <button class="abtn own" style="background:#15803d;color:#fff" onclick="openMasterRoom('ai')">🛠️ VIP Admin</button>
     </div>
     <div class="hacts">
       <button class="ibtn" onclick="chgFont(-1)">A-</button>
@@ -27,51 +27,71 @@
 </header>
 
 <main id="vHome" class="view active">
-  <div class="upd-bar" id="updRibbon">
-    <span>🚀 New Official Update Available!</span>
-    <div style="display:flex;gap:6px">
-      <button class="bsm" style="background:#111" onclick="applyAppUpdate()">Update Now</button>
-      <button class="bsm bd" onclick="this.parentElement.parentElement.style.display='none'">✕</button>
-    </div>
-  </div>
   <div class="notice"><span>📢</span><div id="uiNotice">Bihar Board Matric 2027 VVI Objective, Subjective, 5-Yr PYQ & 3D Lab Ready!</div></div>
   <div class="shead"><h2>📚 All Subjects</h2><span class="pill" id="totCnt">0 Qs</span></div>
   <div class="clist" id="subGrid"></div>
 
   <div class="vip-box">
     <div class="vip-top"><h3>👑 VIP Student Hub</h3><span class="pill gold" id="rankBadge">🥉 Bronze</span></div>
-    <div class="streak-bar"><span id="streakTxt">🔥 1 Day Streak</span><span id="goalTxt">🎯 Solved: 0/10</span></div>
     <div class="vip-cols">
       <div class="vcol" onclick="openMockSetup()"><span>⏱️</span><div><b>Pro Mock Test</b><small>10s Rapid & Full</small></div></div>
       <div class="vcol" onclick="openPYQHub()"><span>📄</span><div><b>2022–2026 PYQ</b><small>5 Yrs Board Papers</small></div></div>
-      <div class="vcol" onclick="openModel27()"><span>🏛️</span><div><b>Model Set 2027</b><small>Official BSEB Set</small></div></div>
       <div class="vcol" onclick="openDaily5()"><span>🏆</span><div><b>Daily 5 VVI</b><small>Today's Top Qs</small></div></div>
       <div class="vcol" onclick="openSavedHub()"><span>⭐</span><div><b>Saved Vault (<span id="bmCnt">0</span>)</b><small>Bookmarked</small></div></div>
-      <div class="vcol" onclick="openTopperTips()"><span>✍️</span><div><b>Topper Tips</b><small>95%+ Copy Guide</small></div></div>
     </div>
   </div>
 
   <div class="scan-card" onclick="openScanView()">
     <div class="scan-ico">📸</div>
-    <div><h3>Scan Doubt (AI Photo Solver)</h3><p>Open Camera or Upload Photo for instant step-by-step solutions!</p></div>
+    <div><h3>Scan Doubt (AI Photo Solver)</h3><p>Open Camera or Upload Photo for instant solutions!</p></div>
   </div>
 </main>
 
-<div id="appViews"></div>
+<section id="vCols" class="view"><div class="topbar"><button class="bbtn" onclick="goHome()">← Back</button><strong id="colMenuTitle">Subject</strong><button class="ibtn" style="background:var(--bg);color:var(--t)" onclick="document.body.classList.toggle('dark')">🌓</button></div><div id="colMenuBox" class="clist" style="padding-top:12px"></div></section>
+
+<section id="vList" class="view">
+  <div class="topbar"><button class="bbtn" onclick="openSub(curSub,curSubTitle)">← Back</button><strong id="listHeadTitle">Objective</strong><button class="ibtn" style="background:var(--bg);color:var(--t)" onclick="document.body.classList.toggle('dark')">🌓</button></div>
+  <div class="split" id="splitBar" style="display:none"><div class="spart active" id="sp2" onclick="setMarks('2 Marks')">2 Marks</div><div class="sdiv"></div><div class="spart" id="sp5" onclick="setMarks('5 Marks')">5 Marks</div></div>
+  <div class="led-bar" id="quizDigiBar" style="display:none"><div class="led-box"><small>CURRENT SCORE</small><b id="curScoreVal">000</b></div><div class="led-box"><small>ALL-TIME SCORE</small><b id="allScoreVal">000</b></div><button class="abtn" onclick="openJumpModal()">⏰ Jump</button></div>
+  <div class="swrap"><input class="sinp" id="sInp" placeholder="🔍 Search..." oninput="renderQs()"></div>
+  <div class="qlist" id="qList"></div>
+</section>
+
+<section id="vScan" class="view"><div class="topbar"><button class="bbtn" onclick="goHome()">← Back</button><strong>📸 Scan Doubt</strong><span class="pill">AI</span></div><div style="padding:14px 16px"><div style="background:var(--c);border:1.5px solid var(--p);border-radius:18px;padding:15px"><div style="display:flex;gap:9px;margin-bottom:10px"><button type="button" class="btn bp" style="flex:1;margin:0" onclick="startScanCam()">📷 Open Camera</button><label for="galPick" class="btn ba" style="flex:1;margin:0;text-align:center;cursor:pointer;display:flex;align-items:center;justify-content:center">🖼️ Upload Photo</label><input type="file" id="galPick" accept="image/*" style="display:none" onchange="previewScan(this)"></div><video id="scanVid" autoplay playsinline style="display:none;width:100%;max-height:220px;border-radius:14px;background:#000;margin-bottom:8px"></video><button type="button" class="btn bd" id="snapBtn" style="display:none;margin-bottom:8px" onclick="snapScanCam()">📸 Capture</button><img id="scanPrev" style="display:none;width:100%;max-height:200px;object-fit:contain;border-radius:12px;margin-bottom:8px"><textarea id="scanTxt" rows="3" placeholder="Type question..." style="width:100%;padding:11px;border-radius:12px;border:1px solid var(--b);background:var(--bg);color:var(--t)"></textarea><button type="button" class="btn ba" style="margin-top:10px" onclick="solveDoubtNow()">✨ Solve Now</button></div><div class="ans" id="scanAns" style="display:none"></div></div></section>
+
+<section id="vAdmin" class="view royal-admin"></section>
 <div class="ovl" id="modalOvl" onclick="if(event.target===this)closeModal()"><div class="mbox"><div class="mhdr"><strong id="mTitle">Info</strong><button class="bsm bd" onclick="closeModal()">✕</button></div><div id="mBody"></div></div></div>
 
-<script src="data.js"></script>
-<script src="buttons_nav.js"></script>
-<script src="quiz.js"></script>
-<script src="mocktest.js"></script>
-<script src="scandoubt.js"></script>
-<script src="lab3d.js"></script>
-<script src="formats_special.js"></script>
-<script src="pyq_model.js"></script>
-<script src="ai_question.js"></script>
-<script src="maintenance.js"></script>
-<script src="editor.js"></script>
-<script src="control_room.js"></script>
-<script src="update_lang.js"></script>
-</body>
-</html>
+<script>
+const PIN_HASH='2707',S_KEY='bb27_all_in_one_v1';
+const DEF_SUBS=[
+  {id:'urdu',name:'Urdu',sub:'اردو',ico:'☪️',desc:'Objective, Subjective, Khat, Mazmoon, Zid & 5-Yr PYQ'},
+  {id:'nonhindi',name:'Non-Hindi',sub:'नॉन-हिंदी',ico:'📖',desc:'Kislay, Objective, 2 & 5 Marks, Patra & Nibandh'},
+  {id:'math',name:'Mathematics',sub:'गणित',ico:'📐',desc:'Trigonometry (10th+11th), Formulas, Objective & Subjective'},
+  {id:'sci',name:'Science',sub:'विज्ञान',ico:'🔬',desc:'Physics, Chemistry, Biology, Formulas & 3D Lab'},
+  {id:'sst',name:'Social Science',sub:'सामाजिक विज्ञान',ico:'🌍',desc:'History, Geography, Civics, Economics & Dates'},
+  {id:'eng',name:'English',sub:'अंग्रेज़ी',ico:'🔤',desc:'Prose, Poetry, Grammar, Application & Essay'}
+];
+const DEF_QS=[
+  {id:'u1',sub:'urdu',col:'Objective',q:'حمد کس کی تعریف میں لکھی جاتی ہے؟',opts:['رسول ﷺ','اللہ تعالیٰ','استاد','والدین'],ans:'اللہ تعالیٰ',yr:'2025'},
+  {id:'u2',sub:'urdu',col:'2 Marks',q:'حمد اور نعت میں کیا فرق ہے؟',opts:[],ans:'حمد میں اللہ تعالیٰ کی تعریف بیان کی جاتی ہے جبکہ نعت میں حضور اکرم ﷺ کی تعریف بیان کی جاتی ہے۔',yr:'2024'},
+  {id:'m1',sub:'math',col:'Objective',q:'यदि tan θ = 4/3 हो, तो sin θ का मान क्या होगा?',opts:['3/5','4/5','5/4','3/4'],ans:'4/5',yr:'2026'},
+  {id:'m2',sub:'math',col:'10 Marks',q:'सिद्ध करें कि: √((1 + sin A) / (1 - sin A)) = sec A + tan A',opts:[],ans:'LHS = √((1 + sin A)/(1 - sin A)) = (1 + sin A)/cos A = sec A + tan A = RHS (सिद्ध हुआ)।',yr:'2027'},
+  {id:'s1',sub:'sci',col:'Objective',q:'प्रकाश के परावर्तन के कितने नियम हैं?',opts:['एक','दो','तीन','चार'],ans:'दो',yr:'2025'},
+  {id:'s2',sub:'sci',col:'5 Marks',q:'मानव पाचन तंत्र की क्रियाविधि का वर्णन करें।',opts:[],ans:'1. मुखगुहा (टायलिन) → 2. आमाशय (HCl, पेप्सिन) → 3. छोटी आंत (पूर्ण पाचन व अवशोषण) → 4. बड़ी आंत।',yr:'2026'},
+  {id:'sst1',sub:'sst',col:'Objective',q:'चिपको आंदोलन की शुरुआत किस राज्य से हुई थी?',opts:['बिहार','उत्तराखंड','झारखंड','उत्तर प्रदेश'],ans:'उत्तराखंड',yr:'2023'},
+  {id:'nh1',sub:'nonhindi',col:'Objective',q:'ईदगाह कहानी के लेखक कौन हैं?',opts:['प्रेमचंद','रामवृक्ष बेनीपुरी','फणीश्वरनाथ रेणु','अरुण कमल'],ans:'प्रेमचंद',yr:'2025'},
+  {id:'e1',sub:'eng',col:'Objective',q:'Who is the author of "The Pace for Living"?',opts:['R.C. Hutchinson','Mahadevi Verma','Satyajit Ray','Toni Morrison'],ans:'R.C. Hutchinson',yr:'2025'}
+];
+let S=JSON.parse(localStorage.getItem(S_KEY)||'null')||{name:'BIHAR BOARD 2027',sub:'Class 10th Examination Preparation',notice:'Bihar Board Matric 2027 VVI Objective, Subjective, 5-Yr PYQ & 3D Lab Ready!',apiKey:'',fbUrl:'',subs:DEF_SUBS,qs:DEF_QS};
+let curSub='',curSubTitle='',curCol='',curMarks='2 Marks',qIdx=0,curScore=0,allScore=Number(localStorage.getItem('bb27_sc')||0),bm=JSON.parse(localStorage.getItem('bb27_bm')||'[]'),shuffledQuiz=[],logoTaps=0,scanStream=null,scanB64='';
+function saveAll(){localStorage.setItem(S_KEY,JSON.stringify(S));}
+function chgFont(d){const c=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--fs'))||15;document.documentElement.style.setProperty('--fs',Math.min(20,Math.max(12,c+d))+'px');}
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));document.getElementById(id).classList.add('active');window.scrollTo(0,0);}
+function goHome(){if(scanStream){scanStream.getTracks().forEach(t=>t.stop());scanStream=null;}renderHome();showView('vHome');}
+function tapLogo(){logoTaps++;clearTimeout(window._lt);window._lt=setTimeout(()=>logoTaps=0,1400);if(logoTaps>=5){logoTaps=0;openMasterRoom('master');}}
+function openMasterRoom(tab){if(document.body.classList.contains('owner')){renderAdmin(tab);showView('vAdmin');return;}openModal('👑 Owner Unlock','<p style="margin-bottom:8px">Enter Owner PIN (2707):</p><input id="pinInp" type="tel" maxlength="4" style="width:100%;padding:10px;border-radius:10px;border:1px solid #ccc;margin-bottom:8px"><button class="btn ba" onclick="verifyPin(\''+tab+'\')">Unlock</button>');}
+function verifyPin(tab){if((document.getElementById('pinInp').value||'').trim()===PIN_HASH){document.body.classList.add('owner');closeModal();renderAdmin(tab);showView('vAdmin');}else alert('Wrong PIN');}
+function openModal(t,h){document.getElementById('mTitle').textContent=t;document.getElementById('mBody').innerHTML=h;document.getElementById('modalOvl').classList.add('open');}
+function closeModal(){document.getElementById('modalOvl').classList.remove('open');}
+function renderHome(){
